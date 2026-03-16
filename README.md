@@ -1,5 +1,18 @@
 # 🎭 Playwright BDD Framework
 
+### Suriyaprakash
+
+**AI-First Full Stack SDET & Mentor**
+
+🔗 LinkedIn: [www.linkedin.com/in/suriyaprakash-r](http://www.linkedin.com/in/suriyaprakash-r)
+📚 Interview Resources & PDFs: https://topmate.io/automation_made_easy/
+
+---
+
+
+
+# 🎭 Playwright BDD Framework
+
 A production-ready **Playwright + Cucumber BDD** test automation framework with Page Object Model, HTML reporting, and CI/CD integration.
 
 ---
