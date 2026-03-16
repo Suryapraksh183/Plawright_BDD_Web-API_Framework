@@ -1,0 +1,80 @@
+name: Playwright BDD Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Cucumber tags to run (e.g. @smoke)"
+        required: false
+        default: "@smoke"
+      browser:
+        description: "Browser to run tests on"
+        required: false
+        default: "chromium"
+        type: choice
+        options: [chromium, firefox, webkit]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps ${{ github.event.inputs.browser || 'chromium' }}
+
+      - name: Create .env file
+        run: |
+          cat > .env << EOF
+          ENV=${{ vars.ENV || 'staging' }}
+          BASE_URL=${{ secrets.BASE_URL }}
+          ADMIN_USERNAME=${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+          STANDARD_USERNAME=${{ secrets.STANDARD_USERNAME }}
+          STANDARD_PASSWORD=${{ secrets.STANDARD_PASSWORD }}
+          BROWSER=${{ github.event.inputs.browser || 'chromium' }}
+          HEADED=false
+          DEFAULT_TIMEOUT=30000
+          EOF
+
+      - name: Run BDD tests
+        run: |
+          TAGS="${{ github.event.inputs.tags || '@smoke' }}"
+          npx cucumber-js --tags "$TAGS"
+
+      - name: Generate HTML report
+        if: always()
+        run: node support/report.js
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/
+          retention-days: 30
+
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: reports/screenshots/
+          retention-days: 7

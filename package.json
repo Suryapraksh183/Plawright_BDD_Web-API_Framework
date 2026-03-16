@@ -1,0 +1,24 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "Playwright BDD Framework with Cucumber",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "HEADED=true cucumber-js",
+    "test:tag": "cucumber-js --tags",
+    "report": "node support/report.js",
+    "test:report": "cucumber-js && node support/report.js",
+    "lint": "eslint . --ext .js,.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.44.0",
+    "playwright": "^1.44.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@cucumber/html-formatter": "^21.3.1",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "dotenv": "^16.4.5",
+    "multiple-cucumber-html-reporter": "^3.6.2"
+  }
+}

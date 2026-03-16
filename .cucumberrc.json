@@ -1,0 +1,81 @@
+{
+  "default": {
+    "paths": ["features/**/*.feature"],
+    "require": [
+      "step-definitions/login.steps.js",
+      "step-definitions/common.steps.js",
+      "support/hooks.js",
+      "support/world.js"
+    ],
+    "requireModule": [
+      "dotenv/config"
+    ],
+    "format": [
+      "@cucumber/pretty-formatter",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html"
+    ],
+    "parallel": 2,
+    "retry": 1
+  },
+  "smoke": {
+    "paths": ["features/**/*.feature"],
+    "require": [
+      "step-definitions/login.steps.js",
+      "step-definitions/common.steps.js",
+      "support/hooks.js",
+      "support/world.js"
+    ],
+    "requireModule": [
+      "dotenv/config"
+    ],
+    "format": [
+      "@cucumber/pretty-formatter",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html"
+    ],
+    "parallel": 2,
+    "retry": 1,
+    "tags": "@smoke"
+  },
+  "regression": {
+    "paths": ["features/**/*.feature"],
+    "require": [
+      "step-definitions/login.steps.js",
+      "step-definitions/common.steps.js",
+      "support/hooks.js",
+      "support/world.js"
+    ],
+    "requireModule": [
+      "dotenv/config"
+    ],
+    "format": [
+      "@cucumber/pretty-formatter",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html"
+    ],
+    "parallel": 2,
+    "retry": 1,
+    "tags": "@regression"
+  },
+  "sanity": {
+    "paths": ["features/**/*.feature"],
+    "require": [
+      "step-definitions/login.steps.js",
+      "step-definitions/common.steps.js",
+      "support/hooks.js",
+      "support/world.js"
+    ],
+    "requireModule": [
+      "dotenv/config"
+    ],
+    "format": [
+      "@cucumber/pretty-formatter",
+      "json:reports/cucumber-report.json",
+      "html:reports/cucumber-report.html"
+    ],
+    "parallel": 2,
+    "retry": 1,
+    "tags": "@sanity"
+  }
+}
